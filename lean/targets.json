@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-065346-1B75-RatherCoronaGeneralPositionLogConcavity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple undirected graph. If the coefficients of its general position polynomial $\\psi(G;x)$ are log-concave, must the coefficients of $\\psi(G\\circ K_1;x)$ also be log-concave?",
+          "title": "Does the corona with $K_1$ preserve log-concavity of the general position polynomial? (Rather, §7)",
+          "value": "The question tests whether attaching one leaf to every vertex preserves log-concavity of the counts of general position sets by size. Rather’s $C_6$ shows that the implication can fail even for a connected base graph."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限无向简单图。如果 $G$ 的一般位置多项式 $\\psi(G;x)$ 的系数列是对数凹的，那么 $\\psi(G\\circ K_1;x)$ 的系数列也一定是对数凹的吗？",
+          "title": "与 $K_1$ 取冠积是否保持一般位置多项式的对数凹性？（Rather，第 7 节）",
+          "value": "该问题考察逐顶点添加一个叶子时，按大小计数的一般位置集个数是否仍成对数凹序列。Rather 给出的环图 $C_6$ 表明，即使原图连通，取冠积也可能破坏对数凹性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bilal Ahmad Rather"
+        ],
+        "locator": "arXiv:2603.06930v3, §7, printed and PDF p. 28, opening question on preservation of log-concavity by $G\\mapsto G\\circ K_1$. The counterexample is in §7, printed and PDF p. 29.",
+        "path": "README.md",
+        "prior_credit": "Bilal Ahmad Rather posed the question on p. 28 and disproved the implication on p. 29 of the same version. His cycle $C_6$ has log-concave coefficients $(1,6,15,2)$. In $C_6\\circ K_1$, the coefficients in degrees $4$, $5$ and $6$ are $39$, $6$ and $1$, so log-concavity fails at degree $5$ because $6^2=36<39\\cdot 1$.",
+        "revision": "550eaa4ecbdca9ccb959b2aa05cc163bd7461ee2",
+        "sha256": "ae70ae61f0575668b3c08abad5517a181a9598f57857adeb593bc6f0a944bd00"
+      },
+      "state": "preparing",
+      "target_digest": "17b006871f66862e6091abcc9abd54355a4e2dd3211d808257a136fd21b47dfa"
+    }
+  }
 }
