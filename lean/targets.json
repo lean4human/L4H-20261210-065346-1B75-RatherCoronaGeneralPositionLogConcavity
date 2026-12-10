@@ -24,6 +24,30 @@
           "value": "该问题考察逐顶点添加一个叶子时，按大小计数的一般位置集个数是否仍成对数凹序列。Rather 给出的环图 $C_6$ 表明，即使原图连通，取冠积也可能破坏对数凹性。"
         }
       },
+      "review": {
+        "boundary_cases": "Reachability excludes cross-component geodesics. Empty and one-vertex graphs are included, and a polynomial of degree at most one has an empty interior index range.",
+        "correspondence": {
+          "conclusion": "The consequent is coefficient log-concavity of the general position polynomial of the corona obtained with one leaf per vertex.",
+          "correspondence": "Reachability restricts geodesics to a component. Counting all finite subsets recovers the coefficients. At center j = k + 1 the Lean inequality matches the paper, including the automatic cases after zero extension.",
+          "definitions": "Sections 1 and 2 define shortest-path general position, cardinality counts, the generating polynomial and log-concavity. Section 6 defines the corona and gives the disjoint-union product.",
+          "hypotheses": "G ranges over finite simple undirected graphs, with coefficient log-concavity of its general position polynomial as the premise.",
+          "reviewer": "site-review-O0Q-2bGwsDIBjKuXChp9v7oRsMTmv4GxyAEc1dQK2cg",
+          "scope": "This is the unnumbered log-concavity implication in Section 7. Its written counterexample and origin both belong to Rather in the same version.",
+          "source_statement": "Section 7, page 28, asks whether log-concavity of the general position polynomial of G implies log-concavity after taking the corona with K₁."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib and defines the predicates and corona locally. The textual correspondence follows the paper’s Sections 1, 2, 6 and 7.",
+        "domains": "The target covers every finite vertex type and its simple graphs. The corona uses a disjoint sum of two copies of the vertex type.",
+        "evidence": {
+          "audit_sha256": "1386de0a811ded3f782f0877d96a042415d126dff5faab84624b8fa565570475",
+          "owner_pull_request": 1,
+          "proposal_sha256": "73038ae51e3c7724d783be39ef40308f0554bdf797ee560b2dd4d975a298ac4d"
+        },
+        "nonvacuity": "The constant coefficient is one because the empty set is in general position. The source gives C₆ as a graph meeting the premise and failing the consequent at coefficient index five.",
+        "preparer": "site-publication-550eaa4ecbdca9ccb959b2aa05cc163bd7461ee2",
+        "reviewer": "site-review-O0Q-2bGwsDIBjKuXChp9v7oRsMTmv4GxyAEc1dQK2cg",
+        "source_sha256": "ae70ae61f0575668b3c08abad5517a181a9598f57857adeb593bc6f0a944bd00",
+        "target_digest": "17b006871f66862e6091abcc9abd54355a4e2dd3211d808257a136fd21b47dfa"
+      },
       "source": {
         "authors": [
           "Bilal Ahmad Rather"
@@ -34,7 +58,7 @@
         "revision": "550eaa4ecbdca9ccb959b2aa05cc163bd7461ee2",
         "sha256": "ae70ae61f0575668b3c08abad5517a181a9598f57857adeb593bc6f0a944bd00"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "17b006871f66862e6091abcc9abd54355a4e2dd3211d808257a136fd21b47dfa"
     }
   }
