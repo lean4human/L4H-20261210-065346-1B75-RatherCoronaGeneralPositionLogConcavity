@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bound type admits empty, singleton and disconnected vertex sets. The shortest-path convention applies componentwise.",
+      "clause": "finite-simple-undirected-graph",
+      "conclusion": "The same vertex domain supplies the base coefficient sequence and the two copies of the vertices of the corona.",
+      "definitions": "SimpleGraph encodes an adjacency relation with symmetry and irreflexivity, giving an undirected graph with neither loops nor parallel edges.",
+      "dependencies": "This clause uses Mathlib SimpleGraph, Fintype and DecidableEq. The target places no graph-family restriction on G.",
+      "hypotheses": "Fintype V gives finiteness. DecidableEq V is available classically on every finite vertex set and supplies finite subset infrastructure.",
+      "nonvacuity": "A six-cycle on a six-element vertex type belongs to the quantified graph class and satisfies the antecedent in the paper.",
+      "quantifiers": "The universal quantifier ranges over finite vertex types and all simple graphs on each type.",
+      "scope_and_credit": "Rather sets the general graph convention in Section 1, page 1. Section 7 asks the preservation question for G under that convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The corona of an empty graph is empty and the corona of a one-vertex graph is K₂. Different base components stay disjoint.",
+      "clause": "corona-with-one-leaf",
+      "conclusion": "The consequent evaluates log-concavity on this corona graph, using the same counting definition as for the base.",
+      "definitions": "Adjacency on two original vertices is inherited from G. A mixed pair is adjacent when its indices are equal. Two leaves are never adjacent.",
+      "dependencies": "The definition uses a sum type and the input adjacency. Its symmetry and looplessness cases follow from those of G and equality of indices.",
+      "hypotheses": "The construction uses only the base simple graph. It is finite as soon as its base vertex type is finite.",
+      "nonvacuity": "The construction adds six distinct leaves to C₆, one adjacent to each original vertex, as in the written example.",
+      "quantifiers": "For each original vertex v there is exactly one new vertex, represented by the right copy of v in V ⊕ V.",
+      "scope_and_credit": "Section 6, page 26, defines the one-leaf corona used at the opening of Section 7, page 28.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Triples spanning components are ineligible and sets with at most two vertices satisfy the predicate automatically.",
+      "clause": "general-position",
+      "conclusion": "The set is accepted exactly when no selected vertex is on a shortest path between two other selected vertices.",
+      "definitions": "OnGeodesic tests G.dist u v + G.dist v w = G.dist u w with Reachable u v and Reachable v w, so v lies between u and w.",
+      "dependencies": "IsGeneralPosition uses the local OnGeodesic definition and Mathlib graph reachability and natural-valued graph distance.",
+      "hypotheses": "Membership in S and pairwise distinctness match the three source vertices. The reachability conjuncts put those vertices in one connected component.",
+      "nonvacuity": "In the empty set and in every singleton or pair, there is no triple of pairwise distinct selected vertices to exclude.",
+      "quantifiers": "The predicate ranges over ordered triples u, v, w in S and checks all three pairwise inequalities before excluding a geodesic.",
+      "scope_and_credit": "Sections 1 and 2, pages 1–2 and 4, give the shortest-path exclusion. The disjoint-union product in Section 6, page 26, agrees with checking each component.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is exactly one empty subset, so α₀ is one. For k greater than the vertex count the filter is empty.",
+      "clause": "general-position-coefficients",
+      "conclusion": "The resulting natural number is α_k(G), the coefficient of x^k in the paper’s general position polynomial.",
+      "definitions": "The count is the cardinality of the filter by S.card = k and the general-position predicate. Each finite subset is counted once.",
+      "dependencies": "The definition uses Finset.univ and a classical filter. The target uses the coefficients directly, which suffices for coefficient log-concavity.",
+      "hypotheses": "The vertex type is finite and has decidable equality for finite-set enumeration. General position is imposed on the selected subset.",
+      "nonvacuity": "The empty set supplies the constant term in every case, so the polynomial is nonzero and its degree is well defined.",
+      "quantifiers": "For each natural index k the finite enumeration ranges over every Finset V and selects precisely the ones with cardinality k.",
+      "scope_and_credit": "Rather defines this count and the generating polynomial in Section 2, page 4. The same interpretation applies to both graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For degree zero or one the interior range is empty, and each inequality in the Lean encoding holds by the zero right neighbor.",
+      "clause": "coefficient-log-concavity",
+      "conclusion": "The infinite zero-extended inequality predicate is equivalent to the finite interior test 1 ≤ j < d in the source statement.",
+      "definitions": "The Lean inequality is α_(j−1) α_(j+1) ≤ α_j^2, the same order relation as the displayed α_j^2 ≥ α_(j−1) α_(j+1).",
+      "dependencies": "The comparison uses the alpha counts with natural multiplication, exponentiation and order. The same inequalities hold when read as nonnegative real coefficients.",
+      "hypotheses": "The counts are nonnegative. If the degree is d then α_(j+1) is zero for j ≥ d, so every additional inequality is automatic.",
+      "nonvacuity": "The paper’s corona of C₆ has degree six and a failure at center five, which corresponds to k = 4 in Lean.",
+      "quantifiers": "Lean quantifies over k : ℕ and centers the inequality at j = k + 1, covering every positive coefficient index.",
+      "scope_and_credit": "Section 1, page 2, defines the interior log-concavity inequality. Section 7 uses this coefficient property for the base and its corona.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes connected and disconnected inputs. Already one connected counterexample suffices, regardless of any positive special cases.",
+      "clause": "preservation-implication",
+      "conclusion": "The registered proposition asserts preservation. A proof of its negation would establish the written answer to the question.",
+      "definitions": "The premise is IsLogConcave G and the consequent is IsLogConcave applied to the graph obtained by adding one leaf per vertex.",
+      "dependencies": "The proposition depends on the local log-concavity and corona definitions, with the counting and shortest-path definitions beneath them.",
+      "hypotheses": "The only property assumed of G beyond the graph domain is coefficient log-concavity of its general position polynomial.",
+      "nonvacuity": "The source gives C₆ with log-concave coefficients 1, 6, 15, 2 and a failing corona inequality 36 < 39 at center five.",
+      "quantifiers": "For every finite simple undirected graph G the target asks a single implication with G fixed in its premise and consequent.",
+      "scope_and_credit": "Bilal Ahmad Rather poses the Section 7 question on page 28 and gives the counterexample on page 29 of arXiv:2603.06930v3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "73038ae51e3c7724d783be39ef40308f0554bdf797ee560b2dd4d975a298ac4d",
+  "repository": "lean4human/L4H-20261210-065346-1B75-RatherCoronaGeneralPositionLogConcavity",
+  "reviewer_operation": "site-review-O0Q-2bGwsDIBjKuXChp9v7oRsMTmv4GxyAEc1dQK2cg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "This audit covers the full affirmative implication asked in Section 7, page 28, by anchoring the graph domain, one-leaf corona, shortest-path exclusion, subset counts, coefficient inequalities and direction to the frozen README and Target.lean. The reachability guards implement the component convention of Section 6. Zero extension adds only automatic inequalities beyond the paper’s interior range. Section 7, page 29, supplies Rather’s counterexample to this same implication, so the written-result registration and the affirmative Lean target agree.",
+  "source_digest": "ae70ae61f0575668b3c08abad5517a181a9598f57857adeb593bc6f0a944bd00",
+  "target_id": "proposition"
+}
