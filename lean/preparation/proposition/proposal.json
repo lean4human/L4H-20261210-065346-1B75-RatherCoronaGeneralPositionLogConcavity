@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple undirected graph.",
+      "id": "finite-simple-undirected-graph",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The corona $G\\circ K_1$ is formed by adding one new vertex for each vertex of $G$ and joining it only to that vertex.",
+      "id": "corona-with-one-leaf",
+      "lean_fragment": "def RatherCoronaGP.corona {V : Type} (G : SimpleGraph V) : SimpleGraph (V ⊕ V) where\n  Adj\n    | .inl u, .inl v => G.Adj u v\n    | .inl u, .inr v => u = v\n    | .inr u, .inl v => v = u\n    | .inr _, .inr _ => False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $S\\subseteq V(G)$ is in general position if no vertex of $S$ lies on a shortest path between two other vertices of $S$. Equivalently, there are no pairwise distinct $u,v,w\\in S$ in the same connected component with $d_G(u,w)=d_G(u,v)+d_G(v,w)$, where $d_G$ is shortest-path distance.",
+      "id": "general-position",
+      "lean_fragment": "def RatherCoronaGP.OnGeodesic {V : Type} (G : SimpleGraph V) (u v w : V) : Prop :=\n  G.Reachable u v ∧ G.Reachable v w ∧ G.dist u v + G.dist v w = G.dist u w\n\n/-- No three distinct selected vertices lie on a common shortest path with one in the middle. -/\ndef RatherCoronaGP.IsGeneralPosition {V : Type} (G : SimpleGraph V) (S : Finset V) : Prop :=\n  ∀ u ∈ S, ∀ v ∈ S, ∀ w ∈ S, u ≠ v → v ≠ w → u ≠ w →\n    ¬ RatherCoronaGP.OnGeodesic G u v w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\alpha_k(G)$ count the $k$-element general position subsets of $V(G)$. The general position polynomial is\n$$\n\\psi(G;x)=\\sum_{k\\ge 0}\\alpha_k(G)x^k.\n$$",
+      "id": "general-position-coefficients",
+      "lean_fragment": "noncomputable def RatherCoronaGP.alpha {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (k : ℕ) : ℕ :=\n  ((Finset.univ : Finset (Finset V)).filter fun S =>\n    S.card = k ∧ RatherCoronaGP.IsGeneralPosition G S).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its coefficients are log-concave when $\\alpha_k(G)^2\\ge\\alpha_{k-1}(G)\\alpha_{k+1}(G)$ for every $1\\le k<\\deg\\psi(G;x)$.",
+      "id": "coefficient-log-concavity",
+      "lean_fragment": "def RatherCoronaGP.IsLogConcave {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : Prop :=\n  ∀ k : ℕ, RatherCoronaGP.alpha G k * RatherCoronaGP.alpha G (k + 2) ≤\n    RatherCoronaGP.alpha G (k + 1) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If the coefficients of its general position polynomial $\\psi(G;x)$ are log-concave, must the coefficients of $\\psi(G\\circ K_1;x)$ also be log-concave?",
+      "id": "preservation-implication",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V),\n    RatherCoronaGP.IsLogConcave G → RatherCoronaGP.IsLogConcave (RatherCoronaGP.corona G)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-550eaa4ecbdca9ccb959b2aa05cc163bd7461ee2",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target expresses the universal preservation implication using finite subset counts, a reachability-guarded shortest-path condition and zero extension of the coefficient sequence.",
+      "credit": "Bilal Ahmad Rather poses the question in Section 7, page 28, of arXiv:2603.06930v3 and disproves the implication with the six-cycle on page 29 of the same version.",
+      "motivation": "Attaching one leaf at each vertex adds new shortest paths and new candidate vertex sets. The question asks whether this operation preserves log-concavity of the counts by set size.",
+      "statement": "Let $G$ be a finite simple undirected graph. If the coefficients of its general position polynomial $\\psi(G;x)$ are log-concave, must the coefficients of $\\psi(G\\circ K_1;x)$ also be log-concave?",
+      "title": "Does the corona with $K_1$ preserve log-concavity of the general position polynomial? (Rather, §7)"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题用有限子集计数、带可达性条件的最短路判定，以及在次数之后补零的系数列，表述冠积保持对数凹性的全称蕴含。",
+      "credit": "Bilal Ahmad Rather 在 arXiv:2603.06930v3 第 7 节第 28 页提出该问题，并在同版第 29 页用六环给出反例。",
+      "motivation": "给每个顶点添加一个叶子带来了新的最短路和待考察的顶点集。本题问这种操作是否保持按大小计数所得系数列的对数凹性。",
+      "statement": "设 $G$ 为有限无向简单图。如果 $G$ 的一般位置多项式 $\\psi(G;x)$ 的系数列是对数凹的，那么 $\\psi(G\\circ K_1;x)$ 的系数列也一定是对数凹的吗？",
+      "title": "与 $K_1$ 取冠积是否保持一般位置多项式的对数凹性？（Rather，第 7 节）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-065346-1B75-RatherCoronaGeneralPositionLogConcavity",
+  "review_scope": {
+    "boundary_cases": "Reachability excludes cross-component geodesics. Empty and one-vertex graphs are included, and a polynomial of degree at most one has an empty interior index range.",
+    "correspondence": {
+      "conclusion": "The consequent is coefficient log-concavity of the general position polynomial of the corona obtained with one leaf per vertex.",
+      "correspondence": "Reachability restricts geodesics to a component. Counting all finite subsets recovers the coefficients. At center j = k + 1 the Lean inequality matches the paper, including the automatic cases after zero extension.",
+      "definitions": "Sections 1 and 2 define shortest-path general position, cardinality counts, the generating polynomial and log-concavity. Section 6 defines the corona and gives the disjoint-union product.",
+      "hypotheses": "G ranges over finite simple undirected graphs, with coefficient log-concavity of its general position polynomial as the premise.",
+      "reviewer": "site-review-O0Q-2bGwsDIBjKuXChp9v7oRsMTmv4GxyAEc1dQK2cg",
+      "scope": "This is the unnumbered log-concavity implication in Section 7. Its written counterexample and origin both belong to Rather in the same version.",
+      "source_statement": "Section 7, page 28, asks whether log-concavity of the general position polynomial of G implies log-concavity after taking the corona with K₁."
+    },
+    "dependencies": "The frozen Lean file imports Mathlib and defines the predicates and corona locally. The textual correspondence follows the paper’s Sections 1, 2, 6 and 7.",
+    "domains": "The target covers every finite vertex type and its simple graphs. The corona uses a disjoint sum of two copies of the vertex type.",
+    "nonvacuity": "The constant coefficient is one because the empty set is in general position. The source gives C₆ as a graph meeting the premise and failing the consequent at coefficient index five.",
+    "preparer": "site-publication-550eaa4ecbdca9ccb959b2aa05cc163bd7461ee2",
+    "reviewer": "site-review-O0Q-2bGwsDIBjKuXChp9v7oRsMTmv4GxyAEc1dQK2cg",
+    "source_sha256": "ae70ae61f0575668b3c08abad5517a181a9598f57857adeb593bc6f0a944bd00",
+    "target_digest": "17b006871f66862e6091abcc9abd54355a4e2dd3211d808257a136fd21b47dfa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bilal Ahmad Rather"
+    ],
+    "locator": "arXiv:2603.06930v3, §7, printed and PDF p. 28, opening question on preservation of log-concavity by $G\\mapsto G\\circ K_1$. The counterexample is in §7, printed and PDF p. 29.",
+    "path": "README.md",
+    "prior_credit": "Bilal Ahmad Rather posed the question on p. 28 and disproved the implication on p. 29 of the same version. His cycle $C_6$ has log-concave coefficients $(1,6,15,2)$. In $C_6\\circ K_1$, the coefficients in degrees $4$, $5$ and $6$ are $39$, $6$ and $1$, so log-concavity fails at degree $5$ because $6^2=36<39\\cdot 1$.",
+    "revision": "550eaa4ecbdca9ccb959b2aa05cc163bd7461ee2",
+    "sha256": "ae70ae61f0575668b3c08abad5517a181a9598f57857adeb593bc6f0a944bd00"
+  },
+  "source_digest": "ae70ae61f0575668b3c08abad5517a181a9598f57857adeb593bc6f0a944bd00",
+  "sources": {
+    "README.md": {
+      "sha256": "ae70ae61f0575668b3c08abad5517a181a9598f57857adeb593bc6f0a944bd00"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The middle vertex lies on a shortest path between the other two vertices. -/\ndef RatherCoronaGP.OnGeodesic {V : Type} (G : SimpleGraph V) (u v w : V) : Prop :=\n  G.Reachable u v ∧ G.Reachable v w ∧ G.dist u v + G.dist v w = G.dist u w\n\n/-- No three distinct selected vertices lie on a common shortest path with one in the middle. -/\ndef RatherCoronaGP.IsGeneralPosition {V : Type} (G : SimpleGraph V) (S : Finset V) : Prop :=\n  ∀ u ∈ S, ∀ v ∈ S, ∀ w ∈ S, u ≠ v → v ≠ w → u ≠ w →\n    ¬ RatherCoronaGP.OnGeodesic G u v w\n\nopen Classical in\n/-- The coefficient counting general position subsets of cardinality k. -/\nnoncomputable def RatherCoronaGP.alpha {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (k : ℕ) : ℕ :=\n  ((Finset.univ : Finset (Finset V)).filter fun S =>\n    S.card = k ∧ RatherCoronaGP.IsGeneralPosition G S).card\n\n/-- Log-concavity of the coefficient sequence, extended by zero beyond its degree. -/\ndef RatherCoronaGP.IsLogConcave {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : Prop :=\n  ∀ k : ℕ, RatherCoronaGP.alpha G k * RatherCoronaGP.alpha G (k + 2) ≤\n    RatherCoronaGP.alpha G (k + 1) ^ 2\n\n/-- The left copy contains the original vertices and the right copy contains their leaves. -/\ndef RatherCoronaGP.corona {V : Type} (G : SimpleGraph V) : SimpleGraph (V ⊕ V) where\n  Adj\n    | .inl u, .inl v => G.Adj u v\n    | .inl u, .inr v => u = v\n    | .inr u, .inl v => v = u\n    | .inr _, .inr _ => False\n  symm := by\n    constructor\n    intro x y h\n    cases x with\n    | inl u =>\n      cases y with\n      | inl v => exact G.adj_symm h\n      | inr v => exact h\n    | inr u =>\n      cases y with\n      | inl v => exact h\n      | inr v => exact h\n  loopless := by\n    constructor\n    intro x h\n    cases x with\n    | inl u => exact G.irrefl h\n    | inr u => exact h\n\n/-- The preservation question in Rather, arXiv:2603.06930v3, Section 7, page 28. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V),\n    RatherCoronaGP.IsLogConcave G → RatherCoronaGP.IsLogConcave (RatherCoronaGP.corona G)\n",
+    "state": "preparing",
+    "target_digest": "17b006871f66862e6091abcc9abd54355a4e2dd3211d808257a136fd21b47dfa"
+  },
+  "target_id": "proposition"
+}
